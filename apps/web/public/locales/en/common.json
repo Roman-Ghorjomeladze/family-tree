@@ -1,0 +1,57 @@
+{
+  "appName": "Family Tree",
+  "nav": {
+    "home": "Home",
+    "dashboard": "Dashboard",
+    "myTrees": "My Trees",
+    "educational": "Educational Trees",
+    "blog": "Blog",
+    "search": "Search",
+    "settings": "Settings",
+    "notifications": "Notifications",
+    "pricing": "Pricing",
+    "admin": "Admin"
+  },
+  "actions": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "create": "Create",
+    "submit": "Submit",
+    "confirm": "Confirm",
+    "back": "Back",
+    "next": "Next",
+    "close": "Close",
+    "upload": "Upload",
+    "download": "Download",
+    "export": "Export",
+    "import": "Import",
+    "search": "Search",
+    "filter": "Filter",
+    "sortBy": "Sort by",
+    "loadMore": "Load More",
+    "viewAll": "View All"
+  },
+  "status": {
+    "loading": "Loading...",
+    "saving": "Saving...",
+    "success": "Success",
+    "error": "Error",
+    "noResults": "No results found",
+    "empty": "Nothing here yet"
+  },
+  "theme": {
+    "light": "Light",
+    "dark": "Dark",
+    "sepia": "Sepia"
+  },
+  "language": {
+    "en": "English",
+    "ka": "ქართული",
+    "ru": "Русский"
+  },
+  "footer": {
+    "copyright": "© {{year}} Family Tree. All rights reserved."
+  }
+}
