@@ -4,6 +4,8 @@ import { ProtectedRoute } from './ProtectedRoute';
 import { LoginForm } from '@/features/auth/components/LoginForm';
 import { RegisterForm } from '@/features/auth/components/RegisterForm';
 import { ForgotPasswordForm } from '@/features/auth/components/ForgotPasswordForm';
+import { TreeListPage } from '@/features/trees/pages/TreeListPage';
+import { TreeViewPage } from '@/features/trees/pages/TreeViewPage';
 
 function Dashboard() {
   return (
@@ -39,7 +41,8 @@ export const router = createBrowserRouter([
     ),
     children: [
       { index: true, element: <Dashboard /> },
-      { path: 'trees', element: <div><h1>My Trees</h1><p>Coming soon...</p></div> },
+      { path: 'trees', element: <TreeListPage /> },
+      { path: 'trees/:id', element: <TreeViewPage /> },
       { path: 'educational', element: <div><h1>Educational Trees</h1><p>Coming soon...</p></div> },
       { path: 'blog', element: <div><h1>Blog</h1><p>Coming soon...</p></div> },
       { path: 'search', element: <div><h1>Search</h1><p>Coming soon...</p></div> },

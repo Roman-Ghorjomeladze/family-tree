@@ -6,6 +6,10 @@ import { PostgresModule } from './database/postgres.module';
 import { Neo4jModule } from './database/neo4j.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { UsersModule } from './modules/users/users.module';
+import { TreesModule } from './modules/trees/trees.module';
+import { PersonsModule } from './modules/persons/persons.module';
+import { RelationsModule } from './modules/relations/relations.module';
+import { MediaModule } from './modules/media/media.module';
 import { HealthModule } from './modules/health/health.module';
 import { JwtAuthGuard } from './common/guards/jwt-auth.guard';
 import { RolesGuard } from './common/guards/roles.guard';
@@ -23,6 +27,10 @@ import { TransformInterceptor } from './common/interceptors/transform.intercepto
     Neo4jModule,
     AuthModule,
     UsersModule,
+    TreesModule,
+    PersonsModule,
+    RelationsModule,
+    MediaModule,
     HealthModule,
   ],
   providers: [

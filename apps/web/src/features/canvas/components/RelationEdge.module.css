@@ -1,0 +1,42 @@
+.edgeLabel {
+  position: absolute;
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 10px;
+  pointer-events: all;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.selected {
+  border-color: var(--color-accent);
+  background: var(--color-bg-secondary);
+}
+
+.labelText {
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.deleteBtn {
+  background: var(--color-danger);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+  font-size: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  padding: 0;
+}
+
+.deleteBtn:hover {
+  opacity: 0.8;
+}

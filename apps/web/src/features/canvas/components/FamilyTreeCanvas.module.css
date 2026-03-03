@@ -1,0 +1,12 @@
+.canvasContainer {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  background: var(--color-bg-secondary);
+}
+
+.minimap {
+  background: var(--color-bg-secondary) !important;
+  border: 1px solid var(--color-border) !important;
+  border-radius: 8px !important;
+}
