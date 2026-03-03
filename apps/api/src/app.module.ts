@@ -10,6 +10,9 @@ import { TreesModule } from './modules/trees/trees.module';
 import { PersonsModule } from './modules/persons/persons.module';
 import { RelationsModule } from './modules/relations/relations.module';
 import { MediaModule } from './modules/media/media.module';
+import { NotificationsModule } from './modules/notifications/notifications.module';
+import { RelationRequestsModule } from './modules/relation-requests/relation-requests.module';
+import { CollaborationModule } from './modules/collaboration/collaboration.module';
 import { HealthModule } from './modules/health/health.module';
 import { JwtAuthGuard } from './common/guards/jwt-auth.guard';
 import { RolesGuard } from './common/guards/roles.guard';
@@ -31,6 +34,9 @@ import { TransformInterceptor } from './common/interceptors/transform.intercepto
     PersonsModule,
     RelationsModule,
     MediaModule,
+    NotificationsModule,
+    RelationRequestsModule,
+    CollaborationModule,
     HealthModule,
   ],
   providers: [

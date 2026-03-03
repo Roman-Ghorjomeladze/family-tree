@@ -1,0 +1,18 @@
+{
+  "settings": "Настройки",
+  "profile": "Профиль",
+  "email": "Эл. почта",
+  "displayName": "Имя",
+  "bio": "О себе",
+  "bioPlaceholder": "Расскажите о себе...",
+  "saveProfile": "Сохранить профиль",
+  "saving": "Сохраняется...",
+  "saved": "Сохранено!",
+  "appearance": "Внешний вид",
+  "theme": "Тема",
+  "language": "Язык",
+  "connectedAccounts": "Подключённые аккаунты",
+  "connected": "Подключён",
+  "notConnected": "Не подключён",
+  "connect": "Подключить"
+}

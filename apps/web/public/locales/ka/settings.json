@@ -1,0 +1,18 @@
+{
+  "settings": "პარამეტრები",
+  "profile": "პროფილი",
+  "email": "ელ.ფოსტა",
+  "displayName": "სახელი",
+  "bio": "ბიოგრაფია",
+  "bioPlaceholder": "მოგვიყევით თქვენ შესახებ...",
+  "saveProfile": "პროფილის შენახვა",
+  "saving": "ინახება...",
+  "saved": "შენახულია!",
+  "appearance": "გარეგნობა",
+  "theme": "თემა",
+  "language": "ენა",
+  "connectedAccounts": "დაკავშირებული ანგარიშები",
+  "connected": "დაკავშირებული",
+  "notConnected": "არ არის დაკავშირებული",
+  "connect": "დაკავშირება"
+}

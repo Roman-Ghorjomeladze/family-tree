@@ -1,0 +1,18 @@
+{
+  "settings": "Settings",
+  "profile": "Profile",
+  "email": "Email",
+  "displayName": "Display Name",
+  "bio": "Bio",
+  "bioPlaceholder": "Tell us about yourself...",
+  "saveProfile": "Save Profile",
+  "saving": "Saving...",
+  "saved": "Saved!",
+  "appearance": "Appearance",
+  "theme": "Theme",
+  "language": "Language",
+  "connectedAccounts": "Connected Accounts",
+  "connected": "Connected",
+  "notConnected": "Not connected",
+  "connect": "Connect"
+}

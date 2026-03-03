@@ -196,6 +196,11 @@ export class AuthService {
     return user;
   }
 
+  async generateTokensForUser(user: User) {
+    await this.usersService.updateLastLogin(user.id);
+    return this.generateTokens(user);
+  }
+
   private async generateTokens(user: User) {
     const payload = { sub: user.id, email: user.email, role: user.role };
 

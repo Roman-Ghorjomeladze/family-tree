@@ -6,6 +6,9 @@ import { RegisterForm } from '@/features/auth/components/RegisterForm';
 import { ForgotPasswordForm } from '@/features/auth/components/ForgotPasswordForm';
 import { TreeListPage } from '@/features/trees/pages/TreeListPage';
 import { TreeViewPage } from '@/features/trees/pages/TreeViewPage';
+import { NotificationsPage } from '@/features/notifications/pages/NotificationsPage';
+import { SettingsPage } from '@/features/settings/pages/SettingsPage';
+import { GoogleCallback } from '@/features/auth/components/GoogleCallback';
 
 function Dashboard() {
   return (
@@ -30,6 +33,7 @@ export const router = createBrowserRouter([
   { path: '/login', element: <LoginForm /> },
   { path: '/register', element: <RegisterForm /> },
   { path: '/forgot-password', element: <ForgotPasswordForm /> },
+  { path: '/auth/google/callback', element: <GoogleCallback /> },
 
   // Protected routes
   {
@@ -46,8 +50,8 @@ export const router = createBrowserRouter([
       { path: 'educational', element: <div><h1>Educational Trees</h1><p>Coming soon...</p></div> },
       { path: 'blog', element: <div><h1>Blog</h1><p>Coming soon...</p></div> },
       { path: 'search', element: <div><h1>Search</h1><p>Coming soon...</p></div> },
-      { path: 'notifications', element: <div><h1>Notifications</h1><p>Coming soon...</p></div> },
-      { path: 'settings', element: <div><h1>Settings</h1><p>Coming soon...</p></div> },
+      { path: 'notifications', element: <NotificationsPage /> },
+      { path: 'settings', element: <SettingsPage /> },
     ],
   },
 
