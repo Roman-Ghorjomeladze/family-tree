@@ -16,6 +16,7 @@ export function Sidebar() {
     { to: '/blog', label: t('nav.blog'), icon: '📝' },
     { to: '/search', label: t('nav.search'), icon: '🔍' },
     { to: '/notifications', label: t('nav.notifications'), icon: '🔔' },
+    { to: '/pricing', label: t('nav.pricing', 'Pricing'), icon: '💎' },
     { to: '/settings', label: t('nav.settings'), icon: '⚙' },
   ];
 

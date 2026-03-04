@@ -15,15 +15,7 @@ import { BlogEditorPage } from '@/features/blog/pages/BlogEditorPage';
 import { SearchPage } from '@/features/search/pages/SearchPage';
 import { EducationalTreesPage } from '@/features/educational/pages/EducationalTreesPage';
 import { PricingPage } from '@/features/subscriptions/pages/PricingPage';
-
-function Dashboard() {
-  return (
-    <div>
-      <h1>Dashboard</h1>
-      <p>Welcome to Family Tree! Your dashboard will appear here.</p>
-    </div>
-  );
-}
+import { DashboardPage } from '@/features/dashboard/pages/DashboardPage';
 
 function NotFound() {
   return (
@@ -50,7 +42,7 @@ export const router = createBrowserRouter([
       </ProtectedRoute>
     ),
     children: [
-      { index: true, element: <Dashboard /> },
+      { index: true, element: <DashboardPage /> },
       { path: 'trees', element: <TreeListPage /> },
       { path: 'trees/:id', element: <TreeViewPage /> },
       { path: 'educational', element: <EducationalTreesPage /> },
