@@ -9,6 +9,11 @@ import { TreeViewPage } from '@/features/trees/pages/TreeViewPage';
 import { NotificationsPage } from '@/features/notifications/pages/NotificationsPage';
 import { SettingsPage } from '@/features/settings/pages/SettingsPage';
 import { GoogleCallback } from '@/features/auth/components/GoogleCallback';
+import { BlogListPage } from '@/features/blog/pages/BlogListPage';
+import { BlogViewPage } from '@/features/blog/pages/BlogViewPage';
+import { BlogEditorPage } from '@/features/blog/pages/BlogEditorPage';
+import { SearchPage } from '@/features/search/pages/SearchPage';
+import { EducationalTreesPage } from '@/features/educational/pages/EducationalTreesPage';
 
 function Dashboard() {
   return (
@@ -47,9 +52,12 @@ export const router = createBrowserRouter([
       { index: true, element: <Dashboard /> },
       { path: 'trees', element: <TreeListPage /> },
       { path: 'trees/:id', element: <TreeViewPage /> },
-      { path: 'educational', element: <div><h1>Educational Trees</h1><p>Coming soon...</p></div> },
-      { path: 'blog', element: <div><h1>Blog</h1><p>Coming soon...</p></div> },
-      { path: 'search', element: <div><h1>Search</h1><p>Coming soon...</p></div> },
+      { path: 'educational', element: <EducationalTreesPage /> },
+      { path: 'blog', element: <BlogListPage /> },
+      { path: 'blog/new', element: <BlogEditorPage /> },
+      { path: 'blog/edit/:id', element: <BlogEditorPage /> },
+      { path: 'blog/:slug', element: <BlogViewPage /> },
+      { path: 'search', element: <SearchPage /> },
       { path: 'notifications', element: <NotificationsPage /> },
       { path: 'settings', element: <SettingsPage /> },
     ],

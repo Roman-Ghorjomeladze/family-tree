@@ -10,7 +10,7 @@ i18n
   .init({
     fallbackLng: 'en',
     supportedLngs: ['en', 'ka', 'ru'],
-    ns: ['common', 'auth', 'trees', 'blog', 'settings', 'errors'],
+    ns: ['common', 'auth', 'trees', 'blog', 'search', 'settings', 'errors'],
     defaultNS: 'common',
     backend: {
       loadPath: '/locales/{{lng}}/{{ns}}.json',

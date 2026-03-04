@@ -13,6 +13,9 @@ import { MediaModule } from './modules/media/media.module';
 import { NotificationsModule } from './modules/notifications/notifications.module';
 import { RelationRequestsModule } from './modules/relation-requests/relation-requests.module';
 import { CollaborationModule } from './modules/collaboration/collaboration.module';
+import { BlogModule } from './modules/blog/blog.module';
+import { SearchModule } from './modules/search/search.module';
+import { AdminModule } from './modules/admin/admin.module';
 import { HealthModule } from './modules/health/health.module';
 import { JwtAuthGuard } from './common/guards/jwt-auth.guard';
 import { RolesGuard } from './common/guards/roles.guard';
@@ -37,6 +40,9 @@ import { TransformInterceptor } from './common/interceptors/transform.intercepto
     NotificationsModule,
     RelationRequestsModule,
     CollaborationModule,
+    BlogModule,
+    SearchModule,
+    AdminModule,
     HealthModule,
   ],
   providers: [
