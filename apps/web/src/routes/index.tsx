@@ -14,6 +14,7 @@ import { BlogViewPage } from '@/features/blog/pages/BlogViewPage';
 import { BlogEditorPage } from '@/features/blog/pages/BlogEditorPage';
 import { SearchPage } from '@/features/search/pages/SearchPage';
 import { EducationalTreesPage } from '@/features/educational/pages/EducationalTreesPage';
+import { PricingPage } from '@/features/subscriptions/pages/PricingPage';
 
 function Dashboard() {
   return (
@@ -58,6 +59,7 @@ export const router = createBrowserRouter([
       { path: 'blog/edit/:id', element: <BlogEditorPage /> },
       { path: 'blog/:slug', element: <BlogViewPage /> },
       { path: 'search', element: <SearchPage /> },
+      { path: 'pricing', element: <PricingPage /> },
       { path: 'notifications', element: <NotificationsPage /> },
       { path: 'settings', element: <SettingsPage /> },
     ],

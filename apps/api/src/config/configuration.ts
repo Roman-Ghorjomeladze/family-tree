@@ -54,5 +54,7 @@ export default () => ({
     apiKey: process.env.PADDLE_API_KEY || '',
     webhookSecret: process.env.PADDLE_WEBHOOK_SECRET || '',
     environment: process.env.PADDLE_ENVIRONMENT || 'sandbox',
+    premiumPriceId: process.env.PADDLE_PREMIUM_PRICE_ID || '',
+    familyPriceId: process.env.PADDLE_FAMILY_PRICE_ID || '',
   },
 });

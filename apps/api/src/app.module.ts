@@ -16,6 +16,8 @@ import { CollaborationModule } from './modules/collaboration/collaboration.modul
 import { BlogModule } from './modules/blog/blog.module';
 import { SearchModule } from './modules/search/search.module';
 import { AdminModule } from './modules/admin/admin.module';
+import { SubscriptionsModule } from './modules/subscriptions/subscriptions.module';
+import { GedcomModule } from './modules/gedcom/gedcom.module';
 import { HealthModule } from './modules/health/health.module';
 import { JwtAuthGuard } from './common/guards/jwt-auth.guard';
 import { RolesGuard } from './common/guards/roles.guard';
@@ -43,6 +45,8 @@ import { TransformInterceptor } from './common/interceptors/transform.intercepto
     BlogModule,
     SearchModule,
     AdminModule,
+    SubscriptionsModule,
+    GedcomModule,
     HealthModule,
   ],
   providers: [
