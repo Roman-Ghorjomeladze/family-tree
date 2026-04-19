@@ -14,5 +14,10 @@
   "connectedAccounts": "დაკავშირებული ანგარიშები",
   "connected": "დაკავშირებული",
   "notConnected": "არ არის დაკავშირებული",
-  "connect": "დაკავშირება"
+  "connect": "დაკავშირება",
+  "subscription": "გამოწერა",
+  "currentPlan": "მიმდინარე გეგმა",
+  "upgradePlan": "გეგმის განახლება",
+  "logout": "გასვლა",
+  "loggingOut": "გასვლა..."
 }

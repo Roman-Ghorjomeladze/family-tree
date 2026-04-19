@@ -1,0 +1,71 @@
+{
+  "hero": {
+    "title": "Aile Hikayenizi Keşfedin",
+    "subtitle": "Güzel ve etkileşimli soy ağaçları oluşturun, akrabalarınızla bağlantı kurun ve ailenizin mirasını gelecek nesiller için koruyun.",
+    "getStarted": "Ücretsiz Başlayın",
+    "learnMore": "Daha Fazla Bilgi"
+  },
+  "features": {
+    "heading": "Aile geçmişinizi haritalamak için ihtiyacınız olan her şey",
+    "canvas": {
+      "title": "Etkileşimli Tuval",
+      "description": "React Flow ile güçlendirilmiş sezgisel görsel tuval üzerinde sürükle-bırak soy ağacı oluşturucu."
+    },
+    "relations": {
+      "title": "Akıllı İlişkiler",
+      "description": "Ebeveyn, çocuk, eş ve kardeş ilişkilerini kolayca otomatik olarak algılayın ve yönetin."
+    },
+    "collaboration": {
+      "title": "İşbirliği",
+      "description": "Aile üyelerini katkıda bulunmaya davet edin, düzenleme önerileri yapın ve ağacınızı birlikte gerçek zamanlı oluşturun."
+    },
+    "blog": {
+      "title": "Blog ve Hikayeler",
+      "description": "Aile hikayelerini, geleneklerini ve anılarını yerleşik blog ve markdown düzenleyici ile paylaşın."
+    },
+    "educational": {
+      "title": "Eğitici Ağaçlar",
+      "description": "Ünlü tarihi hanedanları keşfedin ve seçilmiş eğitici ağaçlar aracılığıyla soy bilimi hakkında bilgi edinin."
+    },
+    "multilingual": {
+      "title": "Çoklu Dil",
+      "description": "Tam arayüz çeviri desteği ile İngilizce, Gürcüce, Rusça ve Türkçe olarak kullanılabilir."
+    }
+  },
+  "howItWorks": {
+    "heading": "Üç basit adımda başlayın",
+    "step1": {
+      "title": "Ağacınızı Oluşturun",
+      "description": "Ücretsiz kaydolun ve saniyeler içinde ilk soy ağacınızı oluşturun."
+    },
+    "step2": {
+      "title": "Aile Üyelerini Ekleyin",
+      "description": "Kişiler ekleyin, ilişkileri belirleyin ve profilleri fotoğraflar, bilgiler ve yaşam olaylarıyla zenginleştirin."
+    },
+    "step3": {
+      "title": "Paylaşın ve Bağlanın",
+      "description": "Akrabaları işbirliğine davet edin, ağaçları birleştirin ve yeni aile bağlantıları keşfedin."
+    }
+  },
+  "stats": {
+    "heading": "Dünya genelinde aileler tarafından güveniliyor",
+    "families": "Bağlanan Aileler",
+    "trees": "Oluşturulan Ağaçlar",
+    "people": "Belgelenen Kişiler",
+    "countries": "Ülkeler"
+  },
+  "cta": {
+    "heading": "Köklerinizi keşfetmeye hazır mısınız?",
+    "subtitle": "Tarihlerini koruyan binlerce aileye katılın. Başlamak ücretsiz.",
+    "button": "Soy Ağacınızı Oluşturun"
+  },
+  "footer": {
+    "description": "Aileleri birleştiriyor, mirasları koruyor.",
+    "product": "Ürün",
+    "resources": "Kaynaklar",
+    "legal": "Yasal",
+    "terms": "Hizmet Şartları",
+    "privacy": "Gizlilik Politikası",
+    "copyright": "Soy Ağacı. Tüm hakları saklıdır."
+  }
+}

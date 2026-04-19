@@ -1,8 +1,10 @@
 import { useState } from 'react';
-import { useMutation } from '@tanstack/react-query';
+import { Link } from 'react-router-dom';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { useAuthStore } from '@/stores/authStore';
 import { useThemeStore } from '@/stores/themeStore';
+import { useLogout } from '@/features/auth/hooks/useAuth';
 import { Theme } from '@family-tree/shared-types';
 import apiClient from '@/services/apiClient';
 import styles from './SettingsPage.module.css';
@@ -11,9 +13,17 @@ export function SettingsPage() {
   const { t, i18n } = useTranslation('settings');
   const { user, setUser } = useAuthStore();
   const { theme, setTheme } = useThemeStore();
+  const logoutMutation = useLogout();
 
   const [displayName, setDisplayName] = useState(user?.displayName || '');
   const [bio, setBio] = useState(user?.bio || '');
+
+  const { data: mySubData } = useQuery({
+    queryKey: ['my-subscription'],
+    queryFn: () => apiClient.get('/subscriptions/me').then((r) => r.data.data),
+  });
+  const currentPlan = mySubData?.subscription?.plan || 'free';
+  const planName = currentPlan.charAt(0).toUpperCase() + currentPlan.slice(1);
 
   const updateProfileMutation = useMutation({
     mutationFn: (data: Record<string, string>) =>
@@ -110,6 +120,7 @@ export function SettingsPage() {
             { code: 'en', label: 'English' },
             { code: 'ka', label: 'ქართული' },
             { code: 'ru', label: 'Русский' },
+            { code: 'tr', label: 'Türkçe' },
           ].map((lang) => (
             <button
               key={lang.code}
@@ -143,6 +154,33 @@ export function SettingsPage() {
             </a>
           )}
         </div>
+      </section>
+
+      {/* Subscription Section */}
+      <section className={styles.section}>
+        <h2>{t('subscription', 'Subscription')}</h2>
+        <div className={styles.planInfo}>
+          <div>
+            <div className={styles.planLabel}>{t('currentPlan', 'Current Plan')}</div>
+            <div className={styles.planName}>{planName}</div>
+          </div>
+          {currentPlan === 'free' && (
+            <Link to="/dashboard/pricing" className={styles.upgradeBtn}>
+              {t('upgradePlan', 'Upgrade Plan')}
+            </Link>
+          )}
+        </div>
+      </section>
+
+      {/* Logout Section */}
+      <section className={styles.section}>
+        <button
+          className={styles.logoutBtn}
+          onClick={() => logoutMutation.mutate()}
+          disabled={logoutMutation.isPending}
+        >
+          {logoutMutation.isPending ? t('loggingOut', 'Logging out...') : t('logout', 'Log Out')}
+        </button>
       </section>
     </div>
   );

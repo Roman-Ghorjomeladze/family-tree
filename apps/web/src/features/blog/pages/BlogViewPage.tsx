@@ -2,9 +2,22 @@ import { useState } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
+import MDEditor from '@uiw/react-md-editor';
+import rehypeSanitize from 'rehype-sanitize';
+import { ThumbsUp, ThumbsDown, Heart, Laugh, Lightbulb } from 'lucide-react';
 import { blogApi } from '@/services/blogApi';
 import { useAuthStore } from '@/stores/authStore';
 import styles from './BlogViewPage.module.css';
+
+type ReactionKey = 'like' | 'dislike' | 'love' | 'laugh' | 'insightful';
+
+const REACTIONS: { key: ReactionKey; Icon: typeof ThumbsUp; countField: string; label: string }[] = [
+  { key: 'like', Icon: ThumbsUp, countField: 'likeCount', label: 'Like' },
+  { key: 'dislike', Icon: ThumbsDown, countField: 'dislikeCount', label: 'Dislike' },
+  { key: 'love', Icon: Heart, countField: 'loveCount', label: 'Love' },
+  { key: 'laugh', Icon: Laugh, countField: 'laughCount', label: 'Laugh' },
+  { key: 'insightful', Icon: Lightbulb, countField: 'insightfulCount', label: 'Insightful' },
+];
 
 export function BlogViewPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -35,7 +48,7 @@ export function BlogViewPage() {
   });
 
   const reactionMutation = useMutation({
-    mutationFn: (type: 'like' | 'dislike') =>
+    mutationFn: (type: ReactionKey) =>
       blogApi.toggleReaction(post.id, type),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['blog-post', slug] });
@@ -101,32 +114,29 @@ export function BlogViewPage() {
           </div>
         )}
 
-        <div
-          className={styles.content}
-          dangerouslySetInnerHTML={{ __html: post.content }}
-        />
+        <div className={styles.content} data-color-mode="auto">
+          <MDEditor.Markdown source={post.content} rehypePlugins={[rehypeSanitize]} />
+        </div>
 
         {/* Reactions */}
         <div className={styles.reactions}>
-          <button
-            className={`${styles.reactionBtn} ${myReaction?.reactionType === 'like' ? styles.active : ''}`}
-            onClick={() => reactionMutation.mutate('like')}
-            disabled={!user}
-          >
-            👍 {post.likeCount}
-          </button>
-          <button
-            className={`${styles.reactionBtn} ${myReaction?.reactionType === 'dislike' ? styles.active : ''}`}
-            onClick={() => reactionMutation.mutate('dislike')}
-            disabled={!user}
-          >
-            👎 {post.dislikeCount}
-          </button>
+          {REACTIONS.map(({ key, Icon, countField, label }) => (
+            <button
+              key={key}
+              className={`${styles.reactionBtn} ${myReaction?.reactionType === key ? styles.active : ''}`}
+              onClick={() => reactionMutation.mutate(key)}
+              disabled={!user}
+              title={label}
+            >
+              <Icon size={18} />
+              <span>{(post as Record<string, unknown>)[countField] as number ?? 0}</span>
+            </button>
+          ))}
         </div>
 
         {isAuthor && (
           <div className={styles.authorActions}>
-            <Link to={`/blog/edit/${post.id}`} className={styles.editBtn}>
+            <Link to={`/dashboard/blog/edit/${post.id}`} className={styles.editBtn}>
               {t('edit', 'Edit')}
             </Link>
             <button

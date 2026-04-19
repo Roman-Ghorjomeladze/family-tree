@@ -5,7 +5,11 @@
   "packageManager": "pnpm@10.30.3",
   "scripts": {
     "dev": "turbo dev",
+    "dev:api": "turbo dev --filter=@family-tree/api",
+    "dev:web": "turbo dev --filter=@family-tree/web",
     "build": "turbo build",
+    "build:api": "turbo build --filter=@family-tree/api",
+    "build:web": "turbo build --filter=@family-tree/web",
     "lint": "turbo lint",
     "test": "turbo test",
     "test:e2e": "turbo test:e2e",

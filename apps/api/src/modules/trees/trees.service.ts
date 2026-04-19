@@ -8,6 +8,7 @@ import { Repository } from 'typeorm';
 import { v4 as uuidv4 } from 'uuid';
 import { Tree } from './tree.entity';
 import { TreeCollaborator } from './tree-collaborator.entity';
+import { TreeFavorite } from './tree-favorite.entity';
 import { CreateTreeDto } from './dto/create-tree.dto';
 import { UpdateTreeDto } from './dto/update-tree.dto';
 import { TreePrivacy, CollaboratorRole, UserRole } from '../../common/constants';
@@ -19,6 +20,8 @@ export class TreesService {
     private readonly treesRepository: Repository<Tree>,
     @InjectRepository(TreeCollaborator)
     private readonly collaboratorsRepository: Repository<TreeCollaborator>,
+    @InjectRepository(TreeFavorite)
+    private readonly favoritesRepository: Repository<TreeFavorite>,
   ) {}
 
   async create(ownerId: string, dto: CreateTreeDto): Promise<Tree> {
@@ -151,9 +154,12 @@ export class TreesService {
     return !!collab;
   }
 
-  async assertAccess(treeId: string, userId: string, userRole?: UserRole): Promise<Tree> {
+  async assertAccess(treeId: string, userId?: string, userRole?: UserRole): Promise<Tree> {
     const tree = await this.findById(treeId);
     if (tree.privacy === TreePrivacy.PUBLIC || tree.isEducational) return tree;
+    if (!userId) {
+      throw new ForbiddenException('You do not have access to this tree');
+    }
     if (tree.ownerId === userId) return tree;
     if (userRole === UserRole.ADMIN) return tree;
     const collab = await this.collaboratorsRepository.findOne({
@@ -171,6 +177,32 @@ export class TreesService {
 
   async decrementPersonCount(treeId: string, delta: number = 1): Promise<void> {
     await this.treesRepository.decrement({ id: treeId }, 'personCount', delta);
+  }
+
+  async addFavorite(treeId: string, userId: string): Promise<void> {
+    await this.findById(treeId); // verify tree exists
+    const existing = await this.favoritesRepository.findOne({
+      where: { treeId, userId },
+    });
+    if (!existing) {
+      const favorite = this.favoritesRepository.create({ treeId, userId });
+      await this.favoritesRepository.save(favorite);
+    }
+  }
+
+  async removeFavorite(treeId: string, userId: string): Promise<void> {
+    await this.favoritesRepository.delete({ treeId, userId });
+  }
+
+  async getFavorites(userId: string): Promise<Tree[]> {
+    const favorites = await this.favoritesRepository.find({
+      where: { userId },
+      relations: ['tree', 'tree.owner'],
+      order: { createdAt: 'DESC' },
+    });
+    return favorites
+      .filter((f) => f.tree)
+      .map((f) => f.tree);
   }
 
   private assertCanEdit(tree: Tree, userId: string): void {

@@ -7,6 +7,7 @@ import {
   Param,
   Body,
   Query,
+  ForbiddenException,
 } from '@nestjs/common';
 import { ApiTags, ApiBearerAuth, ApiOperation } from '@nestjs/swagger';
 import { PersonsService } from './persons.service';
@@ -16,13 +17,19 @@ import { UpdatePositionDto } from './dto/update-position.dto';
 import { CreateFactDto } from './dto/create-fact.dto';
 import { UpdateFactDto } from './dto/update-fact.dto';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
+import { Public } from '../../common/decorators/public.decorator';
+import { SearchPersonsQueryDto } from './dto/search-persons-query.dto';
+import { TreesService } from '../trees/trees.service';
 import { User } from '../users/user.entity';
 
 @ApiTags('Persons')
 @ApiBearerAuth()
 @Controller('persons')
 export class PersonsController {
-  constructor(private readonly personsService: PersonsService) {}
+  constructor(
+    private readonly personsService: PersonsService,
+    private readonly treesService: TreesService,
+  ) {}
 
   @Post()
   @ApiOperation({ summary: 'Create a person in a tree' })
@@ -31,12 +38,27 @@ export class PersonsController {
   }
 
   @Get('tree/:treeId')
+  @Public()
   @ApiOperation({ summary: 'Get all persons in a tree' })
-  findByTree(@Param('treeId') treeId: string) {
+  async findByTree(@Param('treeId') treeId: string, @CurrentUser() user?: User) {
+    const canAccess = await this.treesService.canAccess(treeId, user?.id, user?.role);
+    if (!canAccess) {
+      throw new ForbiddenException('You do not have access to this tree');
+    }
     return this.personsService.findByTree(treeId);
   }
 
+  @Get('tree/:treeId/search')
+  @ApiOperation({ summary: 'Search persons in a tree by name with pagination' })
+  searchByTree(
+    @Param('treeId') treeId: string,
+    @Query() query: SearchPersonsQueryDto,
+  ) {
+    return this.personsService.searchByTree(treeId, query.q || '', query.page, query.limit);
+  }
+
   @Get(':id')
+  @Public()
   @ApiOperation({ summary: 'Get a person by ID' })
   findOne(@Param('id') id: string) {
     return this.personsService.findById(id);
@@ -83,6 +105,7 @@ export class PersonsController {
   }
 
   @Get(':id/facts')
+  @Public()
   @ApiOperation({ summary: 'Get facts for a person' })
   getFacts(@Param('id') id: string) {
     return this.personsService.getFacts(id);

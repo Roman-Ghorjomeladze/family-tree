@@ -13,7 +13,7 @@ export function useLogin() {
     onSuccess: (response) => {
       const { user, accessToken, refreshToken } = response.data.data;
       setAuth(user, accessToken, refreshToken);
-      navigate('/');
+      navigate('/dashboard');
     },
   });
 }
@@ -27,7 +27,7 @@ export function useRegister() {
     onSuccess: (response) => {
       const { user, accessToken, refreshToken } = response.data.data;
       setAuth(user, accessToken, refreshToken);
-      navigate('/');
+      navigate('/dashboard');
     },
   });
 }

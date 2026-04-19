@@ -1,0 +1,71 @@
+{
+  "hero": {
+    "title": "Discover Your Family Story",
+    "subtitle": "Build beautiful interactive family trees, connect with relatives, and preserve your family's legacy for generations to come.",
+    "getStarted": "Get Started Free",
+    "learnMore": "Learn More"
+  },
+  "features": {
+    "heading": "Everything you need to map your family history",
+    "canvas": {
+      "title": "Interactive Canvas",
+      "description": "Drag-and-drop family tree builder with an intuitive visual canvas powered by React Flow."
+    },
+    "relations": {
+      "title": "Smart Relations",
+      "description": "Automatically detect and manage parent, child, spouse, and sibling relationships with ease."
+    },
+    "collaboration": {
+      "title": "Collaboration",
+      "description": "Invite family members to contribute, suggest edits, and build your tree together in real time."
+    },
+    "blog": {
+      "title": "Blog & Stories",
+      "description": "Share family stories, traditions, and memories with a built-in blog and markdown editor."
+    },
+    "educational": {
+      "title": "Educational Trees",
+      "description": "Explore famous historical dynasties and learn about genealogy through curated educational trees."
+    },
+    "multilingual": {
+      "title": "Multi-language",
+      "description": "Available in English, Georgian, Russian, and Turkish with full interface translation support."
+    }
+  },
+  "howItWorks": {
+    "heading": "Get started in three simple steps",
+    "step1": {
+      "title": "Create Your Tree",
+      "description": "Sign up for free and create your first family tree in seconds."
+    },
+    "step2": {
+      "title": "Add Family Members",
+      "description": "Add people, set relationships, and enrich profiles with photos, facts, and life events."
+    },
+    "step3": {
+      "title": "Share & Connect",
+      "description": "Invite relatives to collaborate, merge trees, and discover new family connections."
+    }
+  },
+  "stats": {
+    "heading": "Trusted by families worldwide",
+    "families": "Families Connected",
+    "trees": "Trees Created",
+    "people": "People Documented",
+    "countries": "Countries"
+  },
+  "cta": {
+    "heading": "Ready to explore your roots?",
+    "subtitle": "Join thousands of families preserving their history. It's free to get started.",
+    "button": "Create Your Family Tree"
+  },
+  "footer": {
+    "description": "Connecting families, preserving legacies.",
+    "product": "Product",
+    "resources": "Resources",
+    "legal": "Legal",
+    "terms": "Terms of Service",
+    "privacy": "Privacy Policy",
+    "copyright": "Family Tree. All rights reserved."
+  }
+}

@@ -1,12 +1,22 @@
 import { NestFactory } from '@nestjs/core';
-import { ValidationPipe } from '@nestjs/common';
+import { ValidationPipe, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import helmet from 'helmet';
 import { AppModule } from './app.module';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   const configService = app.get(ConfigService);
+  const logger = new Logger('Bootstrap');
+
+  // Security: HTTP headers (XSS protection, content-type sniffing, etc.)
+  app.use(
+    helmet({
+      contentSecurityPolicy: false, // Disabled to allow Swagger UI; enable in production
+      crossOriginEmbedderPolicy: false,
+    }),
+  );
 
   app.setGlobalPrefix('api/v1');
 
@@ -35,7 +45,7 @@ async function bootstrap() {
 
   const port = configService.get<number>('API_PORT', 3000);
   await app.listen(port);
-  console.warn(`API running on http://localhost:${port}`);
-  console.warn(`Swagger docs at http://localhost:${port}/api/docs`);
+  logger.log(`API running on http://localhost:${port}`);
+  logger.log(`Swagger docs at http://localhost:${port}/api/docs`);
 }
 bootstrap();

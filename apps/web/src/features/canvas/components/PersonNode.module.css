@@ -1,12 +1,12 @@
 .personNode {
   background: var(--color-bg-primary);
   border: 2px solid var(--color-border);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   padding: 12px;
   min-width: 160px;
   max-width: 220px;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all var(--transition-normal) var(--ease-out);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -70,6 +70,8 @@
 .info {
   text-align: center;
   overflow: hidden;
+  width: 100%;
+  min-width: 0;
 }
 
 .name {

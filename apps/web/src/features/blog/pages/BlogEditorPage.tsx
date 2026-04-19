@@ -3,6 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import MDEditor from '@uiw/react-md-editor';
+import rehypeSanitize from 'rehype-sanitize';
 import { blogApi } from '@/services/blogApi';
 import styles from './BlogEditorPage.module.css';
 
@@ -125,6 +126,7 @@ export function BlogEditorPage() {
             onChange={(val) => setContent(val || '')}
             height={500}
             preview="live"
+            previewOptions={{ rehypePlugins: [[rehypeSanitize]] }}
           />
         </div>
       </div>

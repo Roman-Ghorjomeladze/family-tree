@@ -24,18 +24,31 @@ export class SearchService {
   }
 
   async searchPosts(query: string, page = 1, limit = 20) {
+    if (!query.trim()) {
+      const qb = this.postRepository
+        .createQueryBuilder('post')
+        .leftJoinAndSelect('post.author', 'author')
+        .where('post.status = :status', { status: BlogPostStatus.PUBLISHED })
+        .orderBy('post.publishedAt', 'DESC')
+        .skip((page - 1) * limit)
+        .take(limit);
+
+      const [items, total] = await qb.getManyAndCount();
+      return {
+        items,
+        meta: { page, limit, total, totalPages: Math.ceil(total / limit) },
+      };
+    }
+
     const qb = this.postRepository
       .createQueryBuilder('post')
       .leftJoinAndSelect('post.author', 'author')
       .where('post.status = :status', { status: BlogPostStatus.PUBLISHED })
       .andWhere(
-        "to_tsvector('english', coalesce(post.title, '') || ' ' || coalesce(post.content, '')) @@ plainto_tsquery('english', :query)",
-        { query },
+        "(post.title ILIKE :pattern OR post.content ILIKE :pattern)",
+        { pattern: `%${query}%` },
       )
-      .orderBy(
-        "ts_rank(to_tsvector('english', coalesce(post.title, '') || ' ' || coalesce(post.content, '')), plainto_tsquery('english', :query))",
-        'DESC',
-      )
+      .orderBy('post.publishedAt', 'DESC')
       .skip((page - 1) * limit)
       .take(limit);
 

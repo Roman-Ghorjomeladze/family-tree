@@ -1,9 +1,11 @@
+import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '@/stores/authStore';
 import { useThemeStore } from '@/stores/themeStore';
 import { useUIStore } from '@/stores/uiStore';
 import { Theme } from '@family-tree/shared-types';
+import { LogoIcon } from './LogoIcon';
 import styles from './Layout.module.css';
 
 export function Header() {
@@ -11,9 +13,18 @@ export function Header() {
   const { user, isAuthenticated } = useAuthStore();
   const { theme, setTheme } = useThemeStore();
   const { toggleSidebar } = useUIStore();
+  const navigate = useNavigate();
 
   const themes = [Theme.LIGHT, Theme.DARK, Theme.SEPIA] as const;
-  const languages = ['en', 'ka', 'ru'] as const;
+  const languages = ['en', 'ka', 'ru', 'tr'] as const;
+
+  const initials = useMemo(() => {
+    if (!user?.displayName) return '';
+    const parts = user.displayName.trim().split(/\s+/);
+    const first = parts[0]?.[0]?.toUpperCase() || '';
+    const last = parts.length > 1 ? parts[parts.length - 1]?.[0]?.toUpperCase() || '' : '';
+    return last ? `${first}.${last}` : first;
+  }, [user?.displayName]);
 
   return (
     <header className={styles.header}>
@@ -23,7 +34,8 @@ export function Header() {
             &#9776;
           </button>
         )}
-        <Link to="/" className={styles.logo}>
+        <Link to="/dashboard" className={styles.logo}>
+          <LogoIcon size={30} />
           {t('appName')}
         </Link>
       </div>
@@ -55,9 +67,13 @@ export function Header() {
         </select>
 
         {isAuthenticated && user && (
-          <div className={styles.userInfo}>
-            <span className={styles.userName}>{user.displayName}</span>
-          </div>
+          <button
+            className={styles.avatarBtn}
+            onClick={() => navigate('/dashboard/settings')}
+            title={user.displayName}
+          >
+            {initials}
+          </button>
         )}
       </div>
     </header>

@@ -48,7 +48,7 @@ export const blogApi = {
     apiClient.delete(`/blog/comments/${commentId}`).then((r) => r.data),
 
   // Reactions
-  toggleReaction: (postId: string, type: 'like' | 'dislike') =>
+  toggleReaction: (postId: string, type: 'like' | 'dislike' | 'love' | 'laugh' | 'insightful') =>
     apiClient.post(`/blog/posts/${postId}/reactions`, { type }).then((r) => r.data.data),
 
   getMyReaction: (postId: string) =>

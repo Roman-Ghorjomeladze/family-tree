@@ -14,5 +14,10 @@
   "connectedAccounts": "Подключённые аккаунты",
   "connected": "Подключён",
   "notConnected": "Не подключён",
-  "connect": "Подключить"
+  "connect": "Подключить",
+  "subscription": "Подписка",
+  "currentPlan": "Текущий план",
+  "upgradePlan": "Улучшить план",
+  "logout": "Выйти",
+  "loggingOut": "Выход..."
 }

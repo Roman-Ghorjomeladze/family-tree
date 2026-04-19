@@ -22,9 +22,10 @@
   border: 1px solid var(--color-border);
   background: transparent;
   color: var(--color-accent);
-  border-radius: 6px;
+  border-radius: var(--radius-full);
   cursor: pointer;
   font-size: 13px;
+  transition: all var(--transition-fast) var(--ease-out);
 }
 
 .markAllBtn:hover {
@@ -42,9 +43,9 @@
   align-items: flex-start;
   gap: 12px;
   padding: 14px 16px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   cursor: pointer;
-  transition: background 0.15s;
+  transition: all var(--transition-fast) var(--ease-out);
   position: relative;
 }
 

@@ -24,5 +24,9 @@
   "excerptPlaceholder": "Short excerpt (optional)...",
   "tagsPlaceholder": "Tags (comma separated)...",
   "saveDraft": "Save Draft",
-  "publish": "Publish"
+  "publish": "Publish",
+  "allPosts": "All Posts",
+  "myPosts": "My Posts",
+  "noMyPosts": "You have no posts yet",
+  "draft": "Draft"
 }

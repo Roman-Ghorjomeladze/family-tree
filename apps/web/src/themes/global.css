@@ -102,21 +102,45 @@ select {
   --spacing-2xl: 3rem;
 
   /* Border Radius */
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
   --radius-full: 9999px;
 
-  /* Shadows */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
-  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
-  --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.15);
+  /* Shadows — layered for depth */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 4px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.04), 0 8px 16px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 4px 8px rgba(0, 0, 0, 0.04), 0 16px 32px rgba(0, 0, 0, 0.08);
+  --shadow-xl: 0 8px 16px rgba(0, 0, 0, 0.06), 0 24px 48px rgba(0, 0, 0, 0.12);
 
-  /* Sidebar */
+  /* Transitions */
+  --transition-fast: 150ms;
+  --transition-normal: 250ms;
+  --transition-slow: 350ms;
+  --ease-out: cubic-bezier(0.0, 0.0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0.0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Layout */
   --sidebar-width: 260px;
   --header-height: 64px;
+
+  /* Sidebar — always dark, inspired by Thor/Thorchain UI */
+  --sidebar-bg: #0f1923;
+  --sidebar-border: #1a2a3a;
+  --sidebar-scrollbar: rgba(255, 255, 255, 0.1);
+  --sidebar-text: #8899aa;
+  --sidebar-text-hover: #c8d6e0;
+  --sidebar-icon: #667788;
+  --sidebar-icon-hover: #a0b4c4;
+  --sidebar-icon-hover-bg: rgba(255, 255, 255, 0.06);
+  --sidebar-hover-bg: rgba(255, 255, 255, 0.04);
+  --sidebar-active-press: rgba(255, 255, 255, 0.08);
+  --sidebar-active-bg: rgba(74, 144, 217, 0.12);
+  --sidebar-active-text: #4a90d9;
+  --sidebar-active-icon: #4a90d9;
+  --sidebar-active-icon-bg: rgba(74, 144, 217, 0.15);
 }
 
 /* ========================
@@ -152,10 +176,16 @@ select {
   --color-edge-spouse: #ff6b6b;
   --color-edge-sibling: #2ecc71;
 
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
-  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.3);
-  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.3);
-  --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.15), 0 1px 4px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.15), 0 8px 16px rgba(0, 0, 0, 0.2);
+  --shadow-lg: 0 4px 8px rgba(0, 0, 0, 0.15), 0 16px 32px rgba(0, 0, 0, 0.2);
+  --shadow-xl: 0 8px 16px rgba(0, 0, 0, 0.2), 0 24px 48px rgba(0, 0, 0, 0.3);
+
+  /* Sidebar — dark theme accent */
+  --sidebar-active-bg: rgba(100, 181, 246, 0.12);
+  --sidebar-active-text: #64b5f6;
+  --sidebar-active-icon: #64b5f6;
+  --sidebar-active-icon-bg: rgba(100, 181, 246, 0.15);
 }
 
 /* ========================
@@ -191,10 +221,18 @@ select {
   --color-edge-spouse: #cd5c5c;
   --color-edge-sibling: #6b8e23;
 
-  --shadow-sm: 0 1px 2px rgba(91, 70, 54, 0.08);
-  --shadow-md: 0 4px 6px rgba(91, 70, 54, 0.12);
-  --shadow-lg: 0 10px 15px rgba(91, 70, 54, 0.12);
-  --shadow-xl: 0 20px 25px rgba(91, 70, 54, 0.16);
+  --shadow-sm: 0 1px 2px rgba(91, 70, 54, 0.05), 0 1px 4px rgba(91, 70, 54, 0.04);
+  --shadow-md: 0 2px 4px rgba(91, 70, 54, 0.06), 0 8px 16px rgba(91, 70, 54, 0.08);
+  --shadow-lg: 0 4px 8px rgba(91, 70, 54, 0.06), 0 16px 32px rgba(91, 70, 54, 0.1);
+  --shadow-xl: 0 8px 16px rgba(91, 70, 54, 0.08), 0 24px 48px rgba(91, 70, 54, 0.12);
+
+  /* Sidebar — sepia accent */
+  --sidebar-bg: #1a1510;
+  --sidebar-border: #2a2118;
+  --sidebar-active-bg: rgba(184, 134, 11, 0.12);
+  --sidebar-active-text: #d4a017;
+  --sidebar-active-icon: #d4a017;
+  --sidebar-active-icon-bg: rgba(184, 134, 11, 0.15);
 }
 
 /* ========================
@@ -230,5 +268,46 @@ select {
 @media (min-width: 768px) {
   .container {
     padding: 0 var(--spacing-lg);
+  }
+}
+
+/* ========================
+   Animations
+   ======================== */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
   }
 }

@@ -339,21 +339,36 @@ export class BlogService {
     }
   }
 
+  private reactionCountField(type: ReactionType): string {
+    const map: Record<ReactionType, string> = {
+      [ReactionType.LIKE]: 'likeCount',
+      [ReactionType.DISLIKE]: 'dislikeCount',
+      [ReactionType.LOVE]: 'loveCount',
+      [ReactionType.LAUGH]: 'laughCount',
+      [ReactionType.INSIGHTFUL]: 'insightfulCount',
+    };
+    return map[type];
+  }
+
   private async incrementReactionCount(
     postId: string,
     type: ReactionType,
   ): Promise<void> {
-    const field =
-      type === ReactionType.LIKE ? 'likeCount' : 'dislikeCount';
-    await this.postRepository.increment({ id: postId }, field, 1);
+    await this.postRepository.increment(
+      { id: postId },
+      this.reactionCountField(type),
+      1,
+    );
   }
 
   private async decrementReactionCount(
     postId: string,
     type: ReactionType,
   ): Promise<void> {
-    const field =
-      type === ReactionType.LIKE ? 'likeCount' : 'dislikeCount';
-    await this.postRepository.decrement({ id: postId }, field, 1);
+    await this.postRepository.decrement(
+      { id: postId },
+      this.reactionCountField(type),
+      1,
+    );
   }
 }

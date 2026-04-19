@@ -27,7 +27,13 @@ function PersonNode({ data }: NodeProps) {
       className={`${styles.personNode} ${genderClass} ${isSelected ? styles.selected : ''} ${isDeceased ? styles.deceased : ''}`}
       onClick={() => onSelect?.(person.id)}
     >
-      <Handle type="target" position={Position.Top} className={styles.handle} />
+      {/* Parent-child handles (top/bottom) */}
+      <Handle type="target" position={Position.Top} id="top" className={styles.handle} />
+      <Handle type="source" position={Position.Bottom} id="bottom" className={styles.handle} />
+
+      {/* Spouse handles (left/right) */}
+      <Handle type="source" position={Position.Right} id="right" className={styles.handle} />
+      <Handle type="target" position={Position.Left} id="left" className={styles.handle} />
 
       <div className={styles.avatar}>
         {person.profile?.profilePhotoUrl ? (
@@ -49,8 +55,6 @@ function PersonNode({ data }: NodeProps) {
           <div className={styles.place}>{person.birthPlace}</div>
         )}
       </div>
-
-      <Handle type="source" position={Position.Bottom} className={styles.handle} />
     </div>
   );
 }

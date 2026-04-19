@@ -50,6 +50,27 @@ export class TreesController {
     return this.treesService.findEducational();
   }
 
+  @Get('favorites')
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Get favorite trees for current user' })
+  getFavorites(@CurrentUser() user: User) {
+    return this.treesService.getFavorites(user.id);
+  }
+
+  @Post('favorites/:id')
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Add a tree to favorites' })
+  addFavorite(@Param('id') id: string, @CurrentUser() user: User) {
+    return this.treesService.addFavorite(id, user.id);
+  }
+
+  @Delete('favorites/:id')
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Remove a tree from favorites' })
+  removeFavorite(@Param('id') id: string, @CurrentUser() user: User) {
+    return this.treesService.removeFavorite(id, user.id);
+  }
+
   @Get('shared/:token')
   @Public()
   @ApiOperation({ summary: 'Access a tree via share token' })
@@ -58,10 +79,10 @@ export class TreesController {
   }
 
   @Get(':id')
-  @ApiBearerAuth()
+  @Public()
   @ApiOperation({ summary: 'Get a tree by ID' })
-  findOne(@Param('id') id: string, @CurrentUser() user: User) {
-    return this.treesService.assertAccess(id, user.id, user.role);
+  findOne(@Param('id') id: string, @CurrentUser() user?: User) {
+    return this.treesService.assertAccess(id, user?.id, user?.role);
   }
 
   @Patch(':id')

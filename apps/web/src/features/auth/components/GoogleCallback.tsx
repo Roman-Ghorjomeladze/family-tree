@@ -21,7 +21,7 @@ export function GoogleCallback() {
         .get('/auth/me')
         .then((res) => {
           setAuth(res.data.data, accessToken, refreshToken);
-          navigate('/');
+          navigate('/dashboard');
         })
         .catch(() => {
           navigate('/login');

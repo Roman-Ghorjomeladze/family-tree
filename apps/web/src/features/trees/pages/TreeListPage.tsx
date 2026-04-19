@@ -13,17 +13,23 @@ export function TreeListPage() {
   const [newName, setNewName] = useState('');
   const [newDescription, setNewDescription] = useState('');
   const [newPrivacy, setNewPrivacy] = useState('private');
+  const [isEducational, setIsEducational] = useState(false);
 
   const { data: trees = [], isLoading } = useQuery({
     queryKey: ['trees'],
     queryFn: treesApi.list,
   });
 
+  const { data: favorites = [] } = useQuery({
+    queryKey: ['favorites'],
+    queryFn: treesApi.getFavorites,
+  });
+
   const createMutation = useMutation({
     mutationFn: treesApi.create,
     onSuccess: (tree) => {
       queryClient.invalidateQueries({ queryKey: ['trees'] });
-      navigate(`/trees/${tree.id}`);
+      navigate(`/dashboard/trees/${tree.id}`);
     },
   });
 
@@ -34,6 +40,13 @@ export function TreeListPage() {
     },
   });
 
+  const removeFavoriteMutation = useMutation({
+    mutationFn: treesApi.removeFavorite,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['favorites'] });
+    },
+  });
+
   const handleCreate = (e: React.FormEvent) => {
     e.preventDefault();
     if (!newName.trim()) return;
@@ -41,6 +54,7 @@ export function TreeListPage() {
       name: newName.trim(),
       description: newDescription.trim() || undefined,
       privacy: newPrivacy,
+      isEducational: isEducational || undefined,
     });
   };
 
@@ -84,8 +98,19 @@ export function TreeListPage() {
               <option value="public">{t('public', 'Public')}</option>
             </select>
           </div>
+          <div className={styles.field}>
+            <label className={styles.checkbox}>
+              <input
+                type="checkbox"
+                checked={isEducational}
+                onChange={(e) => setIsEducational(e.target.checked)}
+              />
+              {t('educational', 'Educational tree')}
+            </label>
+            <span className={styles.hint}>{t('educationalHint', 'Educational trees are publicly visible to all users')}</span>
+          </div>
           <div className={styles.formActions}>
-            <button type="button" className={styles.cancelBtn} onClick={() => setShowCreate(false)}>
+            <button type="button" className={styles.cancelBtn} onClick={() => { setShowCreate(false); setIsEducational(false); }}>
               {t('cancel', 'Cancel')}
             </button>
             <button type="submit" className={styles.submitBtn} disabled={createMutation.isPending}>
@@ -110,7 +135,7 @@ export function TreeListPage() {
             <div
               key={tree.id}
               className={styles.treeCard}
-              onClick={() => navigate(`/trees/${tree.id}`)}
+              onClick={() => navigate(`/dashboard/trees/${tree.id}`)}
             >
               <div className={styles.cardHeader}>
                 <h3>{tree.name}</h3>
@@ -143,6 +168,53 @@ export function TreeListPage() {
             </div>
           ))}
         </div>
+      )}
+
+      {favorites.length > 0 && (
+        <>
+          <div className={styles.favoritesHeader}>
+            <h2>{t('favoriteTrees', 'Favorite Trees')}</h2>
+            <span className={styles.favoriteCount}>{favorites.length}</span>
+          </div>
+          <div className={styles.grid}>
+            {favorites.map((tree: Tree) => (
+              <div
+                key={tree.id}
+                className={styles.treeCard}
+                onClick={() => navigate(`/dashboard/trees/${tree.id}`)}
+              >
+                <div className={styles.cardHeader}>
+                  <h3>{tree.name}</h3>
+                  <button
+                    className={styles.unfavoriteBtn}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      removeFavoriteMutation.mutate(tree.id);
+                    }}
+                    title={t('removeFromFavorites', 'Remove from favorites')}
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" strokeWidth="2">
+                      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                    </svg>
+                  </button>
+                </div>
+                {tree.description && (
+                  <p className={styles.cardDescription}>{tree.description}</p>
+                )}
+                <div className={styles.cardFooter}>
+                  <span className={styles.personCount}>
+                    {tree.personCount} {t('persons', 'persons')}
+                  </span>
+                  {tree.owner && (
+                    <span className={styles.ownerName}>
+                      {t('by', 'by')} {tree.owner.displayName}
+                    </span>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </>
       )}
     </div>
   );

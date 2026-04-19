@@ -6,15 +6,17 @@
   align-items: center;
   justify-content: center;
   z-index: 1000;
+  animation: fadeIn var(--transition-fast) var(--ease-out);
 }
 
 .dialog {
   background: var(--color-bg-primary);
-  border-radius: 12px;
+  border-radius: var(--radius-xl);
   padding: 24px;
   width: 90%;
   max-width: 420px;
   box-shadow: var(--shadow-lg);
+  animation: scaleIn var(--transition-normal) var(--ease-out);
 }
 
 .title {
@@ -41,7 +43,7 @@
   width: 100%;
   padding: 8px 12px;
   border: 1px solid var(--color-border);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--color-bg-secondary);
   color: var(--color-text-primary);
   font-size: 14px;
@@ -51,6 +53,7 @@
 .field select:focus {
   outline: none;
   border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-light);
 }
 
 .row {
@@ -85,7 +88,7 @@
   border: 1px solid var(--color-border);
   background: transparent;
   color: var(--color-text-secondary);
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   cursor: pointer;
   font-size: 14px;
 }
@@ -95,12 +98,12 @@
   border: none;
   background: var(--color-accent);
   color: white;
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   cursor: pointer;
   font-size: 14px;
   font-weight: 500;
 }
 
 .submitBtn:hover {
-  opacity: 0.9;
+  background: var(--color-accent-hover);
 }

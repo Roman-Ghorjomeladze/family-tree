@@ -93,6 +93,53 @@ export class PersonsService {
     return this.getPersonWithProfile(personId);
   }
 
+  async searchByTree(treeId: string, query: string, page = 1, limit = 20) {
+    const skip = (page - 1) * limit;
+    const q = (query || '').toLowerCase();
+
+    const countResults = await this.neo4jService.read<{ count: unknown }>(
+      `MATCH (p:Person {treeId: $treeId})
+       WHERE toLower(p.firstName) CONTAINS $query
+          OR toLower(coalesce(p.lastName, '')) CONTAINS $query
+       RETURN count(p) as count`,
+      { treeId, query: q },
+    );
+    const rawCount = countResults[0]?.count;
+    const total = typeof (rawCount as any)?.toNumber === 'function' ? (rawCount as any).toNumber() : Number(rawCount || 0);
+
+    const results = await this.neo4jService.read<{ p: Record<string, unknown> }>(
+      `MATCH (p:Person {treeId: $treeId})
+       WHERE toLower(p.firstName) CONTAINS $query
+          OR toLower(coalesce(p.lastName, '')) CONTAINS $query
+       RETURN p ORDER BY p.firstName SKIP ${skip} LIMIT ${limit}`,
+      { treeId, query: q },
+    );
+
+    const persons = results.map((r) => this.mapNeo4jPerson(r.p));
+
+    // Attach profiles
+    const profileIds = persons.map((p) => p.id);
+    const profiles = profileIds.length > 0
+      ? await this.profileRepository.find({ where: { treeId } })
+      : [];
+    const profileMap = new Map(profiles.map((p) => [p.neo4jPersonId, p]));
+
+    const items = persons.map((person) => ({
+      ...person,
+      profile: profileMap.get(person.id) || null,
+    }));
+
+    return {
+      items,
+      meta: {
+        page,
+        limit,
+        total,
+        totalPages: Math.ceil(total / limit),
+      },
+    };
+  }
+
   async findByTree(treeId: string) {
     const results = await this.neo4jService.read<{ p: Record<string, unknown> }>(
       `MATCH (p:Person {treeId: $treeId}) RETURN p ORDER BY p.createdAt`,

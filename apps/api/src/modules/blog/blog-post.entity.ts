@@ -56,6 +56,15 @@ export class BlogPost {
   @Column({ name: 'dislike_count', default: 0 })
   dislikeCount: number;
 
+  @Column({ name: 'love_count', default: 0 })
+  loveCount: number;
+
+  @Column({ name: 'laugh_count', default: 0 })
+  laughCount: number;
+
+  @Column({ name: 'insightful_count', default: 0 })
+  insightfulCount: number;
+
   @Column({ name: 'comment_count', default: 0 })
   commentCount: number;
 

@@ -2,8 +2,7 @@ import { Module, Global, OnModuleDestroy, Inject } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import neo4j, { Driver } from 'neo4j-driver';
 import { Neo4jService } from './neo4j.service';
-
-export const NEO4J_DRIVER = 'NEO4J_DRIVER';
+import { NEO4J_DRIVER } from './neo4j.constants';
 
 @Global()
 @Module({

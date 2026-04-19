@@ -1,5 +1,5 @@
 {
-  "appName": "Генеалогическое Древо",
+  "appName": "Семейные Деревья",
   "nav": {
     "home": "Главная",
     "dashboard": "Панель",
@@ -10,7 +10,11 @@
     "settings": "Настройки",
     "notifications": "Уведомления",
     "pricing": "Цены",
-    "admin": "Админ"
+    "admin": "Админ",
+    "features": "Возможности",
+    "login": "Войти",
+    "signUp": "Регистрация",
+    "explore": "Обзор"
   },
   "actions": {
     "save": "Сохранить",
@@ -49,9 +53,38 @@
   "language": {
     "en": "English",
     "ka": "ქართული",
-    "ru": "Русский"
+    "ru": "Русский",
+    "tr": "Türkçe"
   },
   "footer": {
     "copyright": "© {{year}} Генеалогическое Древо. Все права защищены."
-  }
+  },
+  "dashboard": {
+    "welcome": "С возвращением",
+    "trees": "Семейные деревья",
+    "persons": "Люди",
+    "notifications": "Уведомления",
+    "plan": "Тариф",
+    "quickActions": "Быстрые действия",
+    "viewTrees": "Мои деревья",
+    "writePost": "Написать пост",
+    "search": "Поиск",
+    "explore": "Изучить историю",
+    "recentTrees": "Ваши деревья",
+    "viewAll": "Показать все",
+    "people": "человек",
+    "recentPosts": "Последние посты",
+    "views": "просмотров"
+  },
+  "notifications": "Уведомления",
+  "markAllRead": "Отметить все как прочитанные",
+  "noNotifications": "Уведомлений пока нет.",
+  "loading": "Загрузка...",
+  "pricing": "Цены",
+  "choosePlan": "Выберите подходящий тариф для вашей семьи",
+  "popular": "Популярный",
+  "free": "Бесплатно",
+  "currentPlan": "Текущий тариф",
+  "upgrade": "Улучшить",
+  "included": "Включено"
 }

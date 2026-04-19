@@ -1,0 +1,90 @@
+{
+  "appName": "Soy Ağaçları",
+  "nav": {
+    "home": "Ana Sayfa",
+    "dashboard": "Kontrol Paneli",
+    "myTrees": "Ağaçlarım",
+    "educational": "Eğitici Ağaçlar",
+    "blog": "Blog",
+    "search": "Arama",
+    "settings": "Ayarlar",
+    "notifications": "Bildirimler",
+    "pricing": "Fiyatlandırma",
+    "admin": "Yönetici",
+    "features": "Özellikler",
+    "login": "Giriş Yap",
+    "signUp": "Kayıt Ol",
+    "explore": "Keşfet"
+  },
+  "actions": {
+    "save": "Kaydet",
+    "cancel": "İptal",
+    "delete": "Sil",
+    "edit": "Düzenle",
+    "create": "Oluştur",
+    "submit": "Gönder",
+    "confirm": "Onayla",
+    "back": "Geri",
+    "next": "İleri",
+    "close": "Kapat",
+    "upload": "Yükle",
+    "download": "İndir",
+    "export": "Dışa Aktar",
+    "import": "İçe Aktar",
+    "search": "Ara",
+    "filter": "Filtrele",
+    "sortBy": "Sırala",
+    "loadMore": "Daha Fazla",
+    "viewAll": "Tümünü Gör"
+  },
+  "status": {
+    "loading": "Yükleniyor...",
+    "saving": "Kaydediliyor...",
+    "success": "Başarılı",
+    "error": "Hata",
+    "noResults": "Sonuç bulunamadı",
+    "empty": "Henüz bir şey yok"
+  },
+  "theme": {
+    "light": "Açık",
+    "dark": "Koyu",
+    "sepia": "Sepya"
+  },
+  "language": {
+    "en": "English",
+    "ka": "ქართული",
+    "ru": "Русский",
+    "tr": "Türkçe"
+  },
+  "footer": {
+    "copyright": "© {{year}} Soy Ağacı. Tüm hakları saklıdır."
+  },
+  "dashboard": {
+    "welcome": "Tekrar hoş geldiniz",
+    "trees": "Soy Ağaçları",
+    "persons": "Kişiler",
+    "notifications": "Bildirimler",
+    "plan": "Plan",
+    "quickActions": "Hızlı İşlemler",
+    "viewTrees": "Ağaçlarımı Gör",
+    "writePost": "Yazı Yaz",
+    "search": "Arama",
+    "explore": "Tarihi Keşfet",
+    "recentTrees": "Ağaçlarınız",
+    "viewAll": "Tümünü gör",
+    "people": "kişi",
+    "recentPosts": "Son Blog Yazıları",
+    "views": "görüntüleme"
+  },
+  "notifications": "Bildirimler",
+  "markAllRead": "Tümünü okundu işaretle",
+  "noNotifications": "Henüz bildirim yok.",
+  "loading": "Yükleniyor...",
+  "pricing": "Fiyatlandırma",
+  "choosePlan": "Ailenize uygun planı seçin",
+  "popular": "Popüler",
+  "free": "Ücretsiz",
+  "currentPlan": "Mevcut Plan",
+  "upgrade": "Yükselt",
+  "included": "Dahil"
+}

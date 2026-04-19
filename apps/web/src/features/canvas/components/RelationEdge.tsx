@@ -1,8 +1,9 @@
-import { memo } from 'react';
+import { memo, useState } from 'react';
 import {
   BaseEdge,
   EdgeLabelRenderer,
   getBezierPath,
+  getStraightPath,
   type EdgeProps,
 } from '@xyflow/react';
 import type { Relation } from '@/services/relationsApi';
@@ -25,15 +26,13 @@ function RelationEdge({
   selected,
 }: EdgeProps) {
   const { relation, onDelete } = (data || {}) as RelationEdgeData;
+  const [showDelete, setShowDelete] = useState(false);
 
-  const [edgePath, labelX, labelY] = getBezierPath({
-    sourceX,
-    sourceY,
-    targetX,
-    targetY,
-    sourcePosition,
-    targetPosition,
-  });
+  const isSpouse = relation?.type === 'spouse';
+
+  const [edgePath, labelX, labelY] = isSpouse
+    ? getStraightPath({ sourceX, sourceY, targetX, targetY })
+    : getBezierPath({ sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition });
 
   const getEdgeColor = () => {
     switch (relation?.type) {
@@ -77,14 +76,19 @@ function RelationEdge({
           style={{
             transform: `translate(-50%, -50%) translate(${labelX}px, ${labelY}px)`,
           }}
+          onDoubleClick={(e) => {
+            e.stopPropagation();
+            setShowDelete((s) => !s);
+          }}
         >
           <span className={styles.labelText}>{getLabel()}</span>
-          {selected && onDelete && (
+          {showDelete && onDelete && (
             <button
               className={styles.deleteBtn}
               onClick={(e) => {
                 e.stopPropagation();
                 onDelete(relation.id);
+                setShowDelete(false);
               }}
             >
               ×

@@ -47,6 +47,27 @@ export class UsersService {
     }
   }
 
+  async searchUsers(query: string, excludeIds: string[] = [], limit = 10): Promise<Omit<User, 'passwordHash'>[]> {
+    if (!query || query.trim().length === 0) {
+      return [];
+    }
+
+    const qb = this.usersRepository
+      .createQueryBuilder('user')
+      .where(
+        '(LOWER(user.displayName) LIKE :q OR LOWER(user.email) LIKE :q)',
+        { q: `%${query.toLowerCase()}%` },
+      )
+      .take(limit);
+
+    if (excludeIds.length > 0) {
+      qb.andWhere('user.id NOT IN (:...excludeIds)', { excludeIds });
+    }
+
+    const users = await qb.getMany();
+    return users.map((u) => this.sanitizeUser(u));
+  }
+
   sanitizeUser(user: User): Omit<User, 'passwordHash'> {
     const { passwordHash: _, ...sanitized } = user as User & { passwordHash?: string };
     return sanitized;

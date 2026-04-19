@@ -9,8 +9,8 @@ i18n
   .use(initReactI18next)
   .init({
     fallbackLng: 'en',
-    supportedLngs: ['en', 'ka', 'ru'],
-    ns: ['common', 'auth', 'trees', 'blog', 'search', 'settings', 'errors'],
+    supportedLngs: ['en', 'ka', 'ru', 'tr'],
+    ns: ['common', 'auth', 'trees', 'blog', 'search', 'settings', 'errors', 'landing'],
     defaultNS: 'common',
     backend: {
       loadPath: '/locales/{{lng}}/{{ns}}.json',

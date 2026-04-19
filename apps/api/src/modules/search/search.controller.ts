@@ -2,7 +2,7 @@ import { Controller, Get, Query } from '@nestjs/common';
 import { ApiTags, ApiOperation } from '@nestjs/swagger';
 import { SearchService } from './search.service';
 import { Public } from '../../common/decorators/public.decorator';
-import { PaginationDto } from '../../common/dto/pagination.dto';
+import { SearchQueryDto } from './dto/search-query.dto';
 
 @ApiTags('Search')
 @Controller('search')
@@ -12,33 +12,33 @@ export class SearchController {
   @Get()
   @Public()
   @ApiOperation({ summary: 'Global search across posts and users' })
-  globalSearch(@Query('q') query: string, @Query() pagination: PaginationDto) {
+  globalSearch(@Query() dto: SearchQueryDto) {
     return this.searchService.globalSearch(
-      query || '',
-      pagination.page,
-      pagination.limit,
+      dto.q || '',
+      dto.page,
+      dto.limit,
     );
   }
 
   @Get('posts')
   @Public()
   @ApiOperation({ summary: 'Search blog posts' })
-  searchPosts(@Query('q') query: string, @Query() pagination: PaginationDto) {
+  searchPosts(@Query() dto: SearchQueryDto) {
     return this.searchService.searchPosts(
-      query || '',
-      pagination.page,
-      pagination.limit,
+      dto.q || '',
+      dto.page,
+      dto.limit,
     );
   }
 
   @Get('users')
   @Public()
   @ApiOperation({ summary: 'Search users' })
-  searchUsers(@Query('q') query: string, @Query() pagination: PaginationDto) {
+  searchUsers(@Query() dto: SearchQueryDto) {
     return this.searchService.searchUsers(
-      query || '',
-      pagination.page,
-      pagination.limit,
+      dto.q || '',
+      dto.page,
+      dto.limit,
     );
   }
 

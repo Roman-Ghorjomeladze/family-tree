@@ -1,5 +1,5 @@
 {
-  "appName": "Family Tree",
+  "appName": "Family Trees",
   "nav": {
     "home": "Home",
     "dashboard": "Dashboard",
@@ -10,7 +10,11 @@
     "settings": "Settings",
     "notifications": "Notifications",
     "pricing": "Pricing",
-    "admin": "Admin"
+    "admin": "Admin",
+    "features": "Features",
+    "login": "Log In",
+    "signUp": "Sign Up",
+    "explore": "Explore"
   },
   "actions": {
     "save": "Save",
@@ -49,9 +53,38 @@
   "language": {
     "en": "English",
     "ka": "ქართული",
-    "ru": "Русский"
+    "ru": "Русский",
+    "tr": "Türkçe"
   },
   "footer": {
     "copyright": "© {{year}} Family Tree. All rights reserved."
-  }
+  },
+  "dashboard": {
+    "welcome": "Welcome back",
+    "trees": "Family Trees",
+    "persons": "People",
+    "notifications": "Notifications",
+    "plan": "Plan",
+    "quickActions": "Quick Actions",
+    "viewTrees": "View My Trees",
+    "writePost": "Write a Post",
+    "search": "Search",
+    "explore": "Explore History",
+    "recentTrees": "Your Trees",
+    "viewAll": "View all",
+    "people": "people",
+    "recentPosts": "Recent Blog Posts",
+    "views": "views"
+  },
+  "notifications": "Notifications",
+  "markAllRead": "Mark all as read",
+  "noNotifications": "No notifications yet.",
+  "loading": "Loading...",
+  "pricing": "Pricing",
+  "choosePlan": "Choose the plan that fits your family",
+  "popular": "Popular",
+  "free": "Free",
+  "currentPlan": "Current Plan",
+  "upgrade": "Upgrade",
+  "included": "Included"
 }

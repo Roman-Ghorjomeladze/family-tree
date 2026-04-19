@@ -1,24 +1,30 @@
 import { NavLink } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useUIStore } from '@/stores/uiStore';
-import { useLogout } from '@/features/auth/hooks/useAuth';
-import styles from './Layout.module.css';
+import {
+  DashboardIcon,
+  TreeIcon,
+  ExploreIcon,
+  BlogIcon,
+  SearchIcon,
+  NotificationsIcon,
+  SettingsIcon,
+} from './SidebarIcons';
+import styles from './Sidebar.module.css';
+
+const navItems = [
+  { to: '/dashboard', labelKey: 'nav.dashboard', Icon: DashboardIcon },
+  { to: '/dashboard/trees', labelKey: 'nav.myTrees', Icon: TreeIcon },
+  { to: '/dashboard/explore', labelKey: 'nav.explore', Icon: ExploreIcon },
+  { to: '/dashboard/blog', labelKey: 'nav.blog', Icon: BlogIcon },
+  { to: '/dashboard/search', labelKey: 'nav.search', Icon: SearchIcon },
+  { to: '/dashboard/notifications', labelKey: 'nav.notifications', Icon: NotificationsIcon },
+  { to: '/dashboard/settings', labelKey: 'nav.settings', Icon: SettingsIcon },
+];
 
 export function Sidebar() {
   const { t } = useTranslation();
   const { sidebarOpen, setSidebarOpen } = useUIStore();
-  const logout = useLogout();
-
-  const navItems = [
-    { to: '/', label: t('nav.dashboard'), icon: '🏠' },
-    { to: '/trees', label: t('nav.myTrees'), icon: '🌳' },
-    { to: '/educational', label: t('nav.educational'), icon: '📚' },
-    { to: '/blog', label: t('nav.blog'), icon: '📝' },
-    { to: '/search', label: t('nav.search'), icon: '🔍' },
-    { to: '/notifications', label: t('nav.notifications'), icon: '🔔' },
-    { to: '/pricing', label: t('nav.pricing', 'Pricing'), icon: '💎' },
-    { to: '/settings', label: t('nav.settings'), icon: '⚙' },
-  ];
 
   return (
     <>
@@ -27,27 +33,23 @@ export function Sidebar() {
       )}
       <aside className={`${styles.sidebar} ${sidebarOpen ? styles.sidebarOpen : ''}`}>
         <nav className={styles.nav}>
-          {navItems.map((item) => (
+          {navItems.map(({ to, labelKey, Icon }) => (
             <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.to === '/'}
+              key={to}
+              to={to}
+              end={to === '/dashboard'}
               className={({ isActive }) =>
                 `${styles.navItem} ${isActive ? styles.navItemActive : ''}`
               }
               onClick={() => setSidebarOpen(false)}
             >
-              <span className={styles.navIcon}>{item.icon}</span>
-              <span>{item.label}</span>
+              <span className={styles.navIconWrap}>
+                <Icon />
+              </span>
+              <span className={styles.navLabel}>{t(labelKey)}</span>
             </NavLink>
           ))}
         </nav>
-
-        <div className={styles.sidebarFooter}>
-          <button className={styles.logoutBtn} onClick={() => logout.mutate()}>
-            Logout
-          </button>
-        </div>
       </aside>
     </>
   );

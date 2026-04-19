@@ -96,9 +96,26 @@ export interface UpdateFactPayload {
   sortOrder?: number;
 }
 
+export interface PaginatedResponse<T> {
+  items: T[];
+  meta: {
+    page: number;
+    limit: number;
+    total: number;
+    totalPages: number;
+  };
+}
+
 export const personsApi = {
   getByTree: (treeId: string) =>
     apiClient.get<{ data: Person[] }>(`/persons/tree/${treeId}`).then((r) => r.data.data),
+
+  searchByTree: (treeId: string, query: string, page = 1, limit = 20) =>
+    apiClient
+      .get<{ data: PaginatedResponse<Person> }>(`/persons/tree/${treeId}/search`, {
+        params: { q: query, page, limit },
+      })
+      .then((r) => r.data.data),
 
   getById: (id: string) =>
     apiClient.get<{ data: Person }>(`/persons/${id}`).then((r) => r.data.data),

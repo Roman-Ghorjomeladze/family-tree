@@ -1,6 +1,6 @@
 import { Injectable, Inject } from '@nestjs/common';
 import { Driver, Session, Record as Neo4jRecord } from 'neo4j-driver';
-import { NEO4J_DRIVER } from './neo4j.module';
+import { NEO4J_DRIVER } from './neo4j.constants';
 
 @Injectable()
 export class Neo4jService {
@@ -39,6 +39,6 @@ export class Neo4jService {
   }
 
   async verifyConnectivity(): Promise<void> {
-    await this.driver.verifyConnectivity();
+    await this.driver.getServerInfo();
   }
 }

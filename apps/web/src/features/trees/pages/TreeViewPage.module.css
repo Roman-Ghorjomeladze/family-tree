@@ -20,7 +20,7 @@
   border: 1px solid var(--color-border);
   background: transparent;
   color: var(--color-text-secondary);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
   font-size: 13px;
   white-space: nowrap;
@@ -40,6 +40,32 @@
   white-space: nowrap;
 }
 
+.treeNameEditable {
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition: background var(--transition-fast) var(--ease-out);
+}
+
+.treeNameEditable:hover {
+  background: var(--color-bg-secondary);
+}
+
+.treeNameInput {
+  flex: 1;
+  margin: 0;
+  padding: 2px 6px;
+  font-size: 18px;
+  font-weight: 700;
+  font-family: inherit;
+  color: var(--color-text-primary);
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-accent);
+  border-radius: 4px;
+  outline: none;
+  min-width: 0;
+}
+
 .treeInfo {
   display: flex;
   align-items: center;
@@ -49,6 +75,26 @@
 .personCount {
   font-size: 13px;
   color: var(--color-text-muted);
+}
+
+.collabBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-text-secondary);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.collabBtn:hover {
+  background: var(--color-bg-secondary);
+  color: var(--color-accent);
 }
 
 .content {
@@ -85,8 +131,18 @@
   border: 1px solid var(--color-border);
   background: transparent;
   color: var(--color-text-secondary);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
+}
+
+.fullscreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9999;
+  background: var(--color-bg-primary);
 }
 
 @media (max-width: 768px) {

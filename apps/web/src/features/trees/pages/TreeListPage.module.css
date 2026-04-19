@@ -2,6 +2,7 @@
   padding: 24px;
   max-width: 1200px;
   margin: 0 auto;
+  animation: fadeInUp var(--transition-slow) var(--ease-out);
 }
 
 .header {
@@ -18,26 +19,30 @@
 }
 
 .createBtn {
-  padding: 10px 20px;
+  padding: 10px 24px;
   border: none;
   background: var(--color-accent);
   color: white;
-  border-radius: 8px;
+  border-radius: var(--radius-full);
   cursor: pointer;
   font-size: 14px;
   font-weight: 500;
+  transition: all var(--transition-normal) var(--ease-out);
 }
 
 .createBtn:hover {
-  opacity: 0.9;
+  background: var(--color-accent-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
 }
 
 .createForm {
   background: var(--color-bg-secondary);
   border: 1px solid var(--color-border);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   padding: 24px;
   margin-bottom: 24px;
+  animation: fadeInUp var(--transition-slow) var(--ease-out);
 }
 
 .createForm h3 {
@@ -63,11 +68,12 @@
   width: 100%;
   padding: 8px 12px;
   border: 1px solid var(--color-border);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--color-bg-primary);
   color: var(--color-text-primary);
   font-size: 14px;
   font-family: inherit;
+  transition: all var(--transition-fast) var(--ease-out);
 }
 
 .field input:focus,
@@ -75,6 +81,7 @@
 .field select:focus {
   outline: none;
   border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-light);
 }
 
 .formActions {
@@ -89,7 +96,7 @@
   border: 1px solid var(--color-border);
   background: transparent;
   color: var(--color-text-secondary);
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   cursor: pointer;
 }
 
@@ -98,13 +105,31 @@
   border: none;
   background: var(--color-accent);
   color: white;
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   cursor: pointer;
   font-weight: 500;
 }
 
 .submitBtn:disabled {
   opacity: 0.5;
+}
+
+.checkbox {
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.checkbox input {
+  width: auto;
+}
+
+.hint {
+  display: block;
+  font-size: 12px;
+  color: var(--color-text-muted);
+  margin-top: 4px;
 }
 
 .grid {
@@ -117,16 +142,16 @@
   position: relative;
   background: var(--color-bg-primary);
   border: 1px solid var(--color-border);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   padding: 20px;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all var(--transition-normal) var(--ease-out);
 }
 
 .treeCard:hover {
   border-color: var(--color-accent);
-  box-shadow: var(--shadow-md);
-  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-4px);
 }
 
 .cardHeader {
@@ -220,6 +245,53 @@
 
 .empty p {
   margin-bottom: 16px;
+}
+
+.favoritesHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 40px;
+  margin-bottom: 20px;
+}
+
+.favoritesHeader h2 {
+  font-size: 20px;
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.favoriteCount {
+  font-size: 13px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  background: var(--color-bg-tertiary);
+  color: var(--color-text-secondary);
+}
+
+.unfavoriteBtn {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #e74c3c;
+  padding: 4px;
+  border-radius: 4px;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.unfavoriteBtn:hover {
+  color: #c0392b;
+  background: var(--color-bg-secondary);
+}
+
+.ownerName {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  font-style: italic;
 }
 
 @media (max-width: 640px) {

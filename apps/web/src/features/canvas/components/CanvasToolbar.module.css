@@ -8,7 +8,7 @@
   gap: 4px;
   background: var(--color-bg-primary);
   border: 1px solid var(--color-border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 4px;
   box-shadow: var(--shadow-md);
 }
@@ -22,10 +22,10 @@
   background: transparent;
   color: var(--color-text-secondary);
   cursor: pointer;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   font-size: 12px;
   font-weight: 500;
-  transition: all 0.15s ease;
+  transition: all var(--transition-fast) var(--ease-out);
   white-space: nowrap;
 }
 
@@ -45,8 +45,38 @@
   margin: 0 4px;
 }
 
+.exitFullscreenBtn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: none;
+  background: var(--color-bg-primary);
+  color: var(--color-text-secondary);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all var(--transition-fast) var(--ease-out);
+}
+
+.exitFullscreenBtn:hover {
+  background: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+}
+
 @media (max-width: 640px) {
   .toolBtn span {
+    display: none;
+  }
+
+  .exitFullscreenBtn span {
     display: none;
   }
 }

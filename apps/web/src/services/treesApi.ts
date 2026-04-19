@@ -57,4 +57,13 @@ export const treesApi = {
 
   revokeShareToken: (id: string) =>
     apiClient.delete(`/trees/${id}/share-token`),
+
+  getFavorites: () =>
+    apiClient.get<{ data: Tree[] }>('/trees/favorites').then((r) => r.data.data),
+
+  addFavorite: (id: string) =>
+    apiClient.post(`/trees/favorites/${id}`),
+
+  removeFavorite: (id: string) =>
+    apiClient.delete(`/trees/favorites/${id}`),
 };

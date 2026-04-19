@@ -1,0 +1,23 @@
+{
+  "settings": "Ayarlar",
+  "profile": "Profil",
+  "email": "E-posta",
+  "displayName": "Görünen Ad",
+  "bio": "Biyografi",
+  "bioPlaceholder": "Kendiniz hakkında bir şeyler yazın...",
+  "saveProfile": "Profili Kaydet",
+  "saving": "Kaydediliyor...",
+  "saved": "Kaydedildi!",
+  "appearance": "Görünüm",
+  "theme": "Tema",
+  "language": "Dil",
+  "connectedAccounts": "Bağlı Hesaplar",
+  "connected": "Bağlı",
+  "notConnected": "Bağlı değil",
+  "connect": "Bağla",
+  "subscription": "Abonelik",
+  "currentPlan": "Mevcut Plan",
+  "upgradePlan": "Planı Yükselt",
+  "logout": "Çıkış Yap",
+  "loggingOut": "Çıkış yapılıyor..."
+}

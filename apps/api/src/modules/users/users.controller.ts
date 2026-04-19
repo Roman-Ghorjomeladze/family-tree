@@ -1,4 +1,4 @@
-import { Controller, Get, Patch, Delete, Body, Param, ParseUUIDPipe } from '@nestjs/common';
+import { Controller, Get, Patch, Delete, Body, Param, Query, ParseUUIDPipe } from '@nestjs/common';
 import { ApiTags, ApiBearerAuth, ApiOperation } from '@nestjs/swagger';
 import { UsersService } from './users.service';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
@@ -29,6 +29,17 @@ export class UsersController {
   async deleteMe(@CurrentUser() user: User) {
     await this.usersService.delete(user.id);
     return { message: 'Account deleted successfully' };
+  }
+
+  @Get('search')
+  @ApiOperation({ summary: 'Search users by name or email' })
+  async searchUsers(
+    @Query('q') query: string,
+    @Query('limit') limit?: string,
+    @CurrentUser() user?: User,
+  ) {
+    const excludeIds = user ? [user.id] : [];
+    return this.usersService.searchUsers(query, excludeIds, limit ? parseInt(limit, 10) : 10);
   }
 
   @Get(':id')

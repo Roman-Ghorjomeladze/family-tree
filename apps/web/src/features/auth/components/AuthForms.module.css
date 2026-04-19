@@ -11,9 +11,10 @@
   width: 100%;
   max-width: 420px;
   background-color: var(--color-card-bg);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-xl);
   padding: var(--spacing-2xl);
   box-shadow: var(--shadow-lg);
+  animation: scaleIn var(--transition-slow) var(--ease-out);
 }
 
 .title {
@@ -48,19 +49,57 @@
 }
 
 .input {
-  padding: 0.625rem 0.75rem;
+  padding: 0.75rem 1rem;
   border: 1px solid var(--color-input-border);
   border-radius: var(--radius-md);
   font-size: var(--font-size-md);
   background-color: var(--color-input-bg);
   color: var(--color-text-primary);
-  transition: border-color 0.2s ease;
+  transition: border-color var(--transition-normal) var(--ease-out), box-shadow var(--transition-normal) var(--ease-out);
 }
 
 .input:focus {
   outline: none;
   border-color: var(--color-input-focus);
-  box-shadow: 0 0 0 3px var(--color-accent-light);
+  box-shadow: 0 0 0 4px var(--color-accent-light);
+}
+
+.passwordWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.passwordWrapper .input {
+  width: 100%;
+  padding-right: 2.75rem;
+}
+
+.eyeToggle {
+  position: absolute;
+  right: 0.625rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.eyeToggle:hover {
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-tertiary);
+}
+
+.eyeToggle:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
 }
 
 .hint {
@@ -83,18 +122,25 @@
 }
 
 .submitBtn {
-  padding: 0.625rem 1rem;
+  padding: 0.75rem 1.25rem;
   background-color: var(--color-accent);
   color: white;
   border: none;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-full);
   font-size: var(--font-size-md);
   font-weight: 600;
-  transition: background-color 0.2s ease;
+  transition: all var(--transition-normal) var(--ease-out);
 }
 
 .submitBtn:hover:not(:disabled) {
   background-color: var(--color-accent-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.submitBtn:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: none;
 }
 
 .submitBtn:disabled {
@@ -125,10 +171,10 @@
   background-color: var(--color-bg-secondary);
   color: var(--color-text-primary);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-full);
   font-size: var(--font-size-md);
   font-weight: 500;
-  transition: background-color 0.2s ease;
+  transition: all var(--transition-normal) var(--ease-out);
 }
 
 .googleBtn:hover {

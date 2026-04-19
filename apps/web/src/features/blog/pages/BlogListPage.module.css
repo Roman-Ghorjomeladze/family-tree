@@ -2,6 +2,7 @@
   padding: 24px;
   max-width: 960px;
   margin: 0 auto;
+  animation: fadeInUp var(--transition-slow) var(--ease-out);
 }
 
 .header {
@@ -18,17 +19,52 @@
 }
 
 .newPostBtn {
-  padding: 10px 20px;
+  padding: 10px 24px;
   background: var(--color-accent);
   color: white;
-  border-radius: 8px;
+  border-radius: var(--radius-full);
   text-decoration: none;
   font-size: 14px;
   font-weight: 500;
+  transition: all var(--transition-normal) var(--ease-out);
 }
 
 .newPostBtn:hover {
-  opacity: 0.9;
+  background: var(--color-accent-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.tab {
+  padding: 8px 18px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  font-size: 14px;
+  transition: all var(--transition-fast) var(--ease-out);
+}
+
+.tab:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.tabActive {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: white;
+}
+
+.tabActive:hover {
+  color: white;
 }
 
 .tagFilter {
@@ -61,17 +97,17 @@
 .postCard {
   background: var(--color-bg-primary);
   border: 1px solid var(--color-border);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   overflow: hidden;
   text-decoration: none;
   color: inherit;
-  transition: all 0.2s ease;
+  transition: all var(--transition-normal) var(--ease-out);
 }
 
 .postCard:hover {
   border-color: var(--color-accent);
-  box-shadow: var(--shadow-md);
-  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-4px);
 }
 
 .coverImage {
@@ -84,14 +120,34 @@
   padding: 16px;
 }
 
+.titleRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
 .postTitle {
   font-size: 17px;
-  margin: 0 0 8px;
+  margin: 0;
   color: var(--color-text-primary);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  flex: 1;
+}
+
+.draftBadge {
+  flex-shrink: 0;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: var(--color-warning, #f59e0b);
+  color: white;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
 }
 
 .excerpt {
@@ -153,7 +209,7 @@
   border: 1px solid var(--color-border);
   background: var(--color-bg-primary);
   color: var(--color-text-primary);
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   cursor: pointer;
 }
 

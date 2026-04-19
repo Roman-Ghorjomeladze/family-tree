@@ -8,6 +8,62 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
+  animation: slideInRight var(--transition-slow) var(--ease-out);
+}
+
+.fullPagePanel {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  border-left: none;
+  padding: 32px 40px;
+}
+
+.fullPagePanel .name {
+  font-size: 24px;
+}
+
+.fullPagePanel .detailLabel {
+  min-width: 120px;
+}
+
+.fullPagePanel .detailRow {
+  font-size: 14px;
+}
+
+.fullPagePanel .biography h4 {
+  font-size: 16px;
+}
+
+.fullPagePanel .formField label {
+  font-size: 13px;
+}
+
+.fullPagePanel .formField input {
+  padding: 8px 12px;
+  font-size: 14px;
+}
+
+.fullPagePanel .select {
+  padding: 8px 12px;
+  font-size: 14px;
+}
+
+.backBtn {
+  padding: 6px 14px;
+  border: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-text-secondary);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 13px;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.backBtn:hover {
+  background: var(--color-bg-secondary);
+  color: var(--color-text-primary);
 }
 
 .header {
@@ -33,13 +89,36 @@
   border: 1px solid var(--color-border);
   background: transparent;
   color: var(--color-text-secondary);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
   font-size: 13px;
+  text-decoration: none;
+  white-space: nowrap;
 }
 
 .editBtn:hover {
   background: var(--color-bg-secondary);
+}
+
+.iconBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-text-secondary);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.iconBtn:hover {
+  background: var(--color-bg-secondary);
+  color: var(--color-text-primary);
 }
 
 .closeBtn {
@@ -115,13 +194,28 @@
 .formField input {
   padding: 6px 10px;
   border: 1px solid var(--color-border);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--color-bg-secondary);
   color: var(--color-text-primary);
   font-size: 13px;
 }
 
 .formField input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}
+
+.select {
+  padding: 6px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+  font-size: 13px;
+  width: 100%;
+}
+
+.select:focus {
   outline: none;
   border-color: var(--color-accent);
 }
@@ -138,7 +232,7 @@
   border: 1px solid var(--color-border);
   background: transparent;
   color: var(--color-text-secondary);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
   font-size: 13px;
 }
@@ -148,7 +242,7 @@
   border: none;
   background: var(--color-accent);
   color: white;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
   font-size: 13px;
   font-weight: 500;
@@ -182,7 +276,7 @@
   border: 1px dashed var(--color-border);
   background: transparent;
   color: var(--color-accent);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
   font-size: 12px;
 }
@@ -193,7 +287,7 @@
 
 .factCard {
   background: var(--color-bg-secondary);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 12px;
   margin-bottom: 8px;
 }
@@ -229,7 +323,7 @@
 
 .addFactForm {
   background: var(--color-bg-secondary);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 12px;
   display: flex;
   flex-direction: column;
@@ -239,10 +333,107 @@
 .addFactForm input {
   padding: 6px 10px;
   border: 1px solid var(--color-border);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--color-bg-primary);
   color: var(--color-text-primary);
   font-size: 13px;
+}
+
+.partnersSection {
+  border-top: 1px solid var(--color-border);
+  padding-top: 16px;
+}
+
+.partnersHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.partnersHeader h4 {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+.addPartnerBtn {
+  padding: 4px 10px;
+  border: 1px dashed var(--color-border);
+  background: transparent;
+  color: var(--color-accent);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.addPartnerBtn:hover {
+  background: var(--color-bg-secondary);
+}
+
+.partnerCard {
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.partnerInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--color-text-primary);
+}
+
+.partnerMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 11px;
+  color: var(--color-text-muted);
+}
+
+.removePartnerBtn {
+  padding: 2px 8px;
+  border: none;
+  background: transparent;
+  color: var(--color-danger);
+  cursor: pointer;
+  font-size: 11px;
+  border-radius: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.removePartnerBtn:hover {
+  background: var(--color-bg-tertiary);
+}
+
+.addPartnerForm {
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.addPartnerForm input {
+  padding: 6px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-size: 13px;
+}
+
+.addPartnerForm .select {
+  background: var(--color-bg-primary);
 }
 
 .dangerZone {
@@ -257,7 +448,7 @@
   border: 1px solid var(--color-danger);
   background: transparent;
   color: var(--color-danger);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
   font-size: 13px;
 }
@@ -273,5 +464,10 @@
     position: absolute;
     inset: 0;
     z-index: 20;
+  }
+
+  .fullPagePanel {
+    padding: 20px 16px;
+    position: static;
   }
 }
